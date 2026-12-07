@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>CV — Koné Mohamed</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root { --blue:#1645ed; --navy:#102356; --red:#e93137; --ink:#111a31; --muted:#5a6477; --line:#dce1ec; --side:#f2f5fc; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font: 9.5pt/1.38 "Segoe UI", Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; display: grid; grid-template-rows: auto 1fr; overflow: hidden; }
+
+  header { background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 8mm 13mm 7.5mm; position: relative; }
+  header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2.2mm; background: linear-gradient(90deg, var(--blue) 70%, var(--red) 70%); }
+  .brand { font: 800 9pt/1 "Segoe UI", Arial; letter-spacing: 2.5px; color: #b6c7fc; margin-bottom: 4mm; }
+  .brand b { color: var(--red); }
+  h1 { font-size: 28pt; line-height: 1; margin: 0 0 3mm; letter-spacing: -1px; font-weight: 800; }
+  .role { font-size: 13pt; font-weight: 600; margin: 0; }
+  .role i { font-family: Georgia, serif; color: #ff8a8f; font-weight: 400; }
+  .tagline { margin: 2.5mm 0 0; color: #c8d0e3; font-size: 10pt; }
+  .photo { width: 31mm; height: 36mm; border-radius: 3mm; overflow: hidden; border: 1.2mm solid #fff; background: #eef2fb; flex: none; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+
+  .body { display: grid; grid-template-columns: 66mm 1fr; }
+  aside { background: var(--side); padding: 7mm 6mm 7mm 8mm; }
+  main { padding: 7mm 10mm 7mm 8mm; }
+
+  h2 { font-size: 10pt; letter-spacing: 1.2px; text-transform: uppercase; color: var(--blue); margin: 0 0 2.6mm; padding-bottom: 1.4mm; border-bottom: 0.4mm solid var(--line); display: flex; align-items: center; gap: 2mm; }
+  h2::before { content: "✳"; color: var(--red); font-size: 9pt; }
+  section { margin-bottom: 4.6mm; }
+  aside section { margin-bottom: 4.6mm; }
+  .two-col { columns: 2; column-gap: 3mm; }
+  p { margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  aside li { margin-bottom: 1mm; }
+  .contact li { font-size: 9pt; display: grid; grid-template-columns: 11mm 1fr; gap: 1.5mm; margin-bottom: 1.6mm; overflow-wrap: anywhere; }
+  .contact .ic { color: var(--red); font-weight: 700; font-size: 7.6pt; letter-spacing: .5px; padding-top: .4mm; }
+  .tags { display: flex; flex-wrap: wrap; gap: 1.3mm; }
+  .tags span { border: 0.3mm solid #c7cfe0; background: #fff; border-radius: 10mm; padding: 0.3mm 2.2mm; font-size: 8.4pt; }
+  .lang b { font-weight: 600; }
+
+  .profile p { color: #2c3550; }
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+  .services div { border-top: 0.8mm solid var(--blue); background: #f6f8fd; padding: 2.4mm 2.8mm; }
+  .services b { display: block; font-size: 10pt; margin-bottom: 0.6mm; }
+  .services span { color: var(--muted); font-size: 8.8pt; line-height: 1.35; display: block; }
+
+  .item { margin-bottom: 2mm; }
+  .item-head { display: flex; gap: 3mm; align-items: baseline; }
+  .date { color: var(--blue); font-weight: 700; min-width: 22mm; white-space: nowrap; font-size: 9.4pt; }
+  .item-head b { font-weight: 700; }
+  .sub { color: var(--muted); font-size: 9pt; margin-left: 25mm; }
+
+  .skills-grid { margin: 0; display: grid; grid-template-columns: 30mm 1fr; row-gap: 1.1mm; column-gap: 3mm; }
+  .skills-grid dt { font-weight: 700; }
+  .skills-grid dd { margin: 0; color: #2c3550; }
+  .side-skills .skills-grid { grid-template-columns: 18.5mm 1fr; row-gap: 1mm; column-gap: 1.5mm; }
+  .side-skills dt { font-size: 7.4pt; color: var(--blue); text-transform: uppercase; letter-spacing: .3px; padding-top: .5mm; }
+  .side-skills dd { font-size: 8.8pt; line-height: 1.3; }
+
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm 5mm; }
+  .project { border-left: 0.8mm solid var(--red); padding-left: 3mm; }
+  .project b { font-size: 10.4pt; }
+  .project p { color: #2c3550; font-size: 9.2pt; }
+  .project .meta { color: var(--muted); font-size: 8.6pt; }
+  .project a, .link { color: var(--blue); text-decoration: none; font-size: 8.8pt; overflow-wrap: anywhere; }
+  .bullets { margin: 1mm 0 0 25mm; padding-left: 3.5mm; list-style: disc; color: #2c3550; }
+  .bullets li { margin-bottom: .4mm; }
+  .meta-line { margin-left: 25mm; color: var(--muted); font-size: 8.6pt; margin-top: .6mm; }
+  .note { margin-top: 2.5mm; font-size: 8.8pt; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <div class="brand">KM<b>.</b> &nbsp;—&nbsp; PORTFOLIO : KONE-MOHAMED.PAGES.DEV</div>
+      <h1>KONÉ MOHAMED</h1>
+      <p class="role">Développeur Web <i>indépendant</i></p>
+      <p class="tagline">Sites vitrines · Boutiques en ligne · Maintenance de sites</p>
+    </div>
+    <div class="photo"><img src="../public/portrait.jpg" alt="Photo de Koné Mohamed"></div>
+  </header>
+
+  <div class="body">
+    <aside>
+      <section class="contact">
+        <h2>Contact</h2>
+        <ul>
+          <li><span class="ic">VILLE</span><span>Abidjan, Côte d’Ivoire</span></li>
+          <li><span class="ic">TÉL.</span><span>+225 05 84 64 34 99<br>(appel &amp; WhatsApp)</span></li>
+          <li><span class="ic">MAIL</span><span>konemhd2003@gmail.com</span></li>
+          <li><span class="ic">SITE</span><span>kone-mohamed.pages.dev</span></li>
+          <li><span class="ic">GITHUB</span><span>github.com/momo8464</span></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Qualités</h2>
+        <div class="tags"><span>Apprentissage rapide</span><span>Adaptabilité</span><span>Travail en équipe</span><span>Résolution de problèmes</span><span>Curiosité</span><span>Autonomie</span><span>Créativité</span><span>Organisation</span><span>Communication</span><span>Persévérance</span></div>
+      </section>
+
+      <section class="side-skills">
+      <h2>Compétences</h2>
+      <dl class="skills-grid">
+        <dt>Web</dt><dd>HTML, CSS, JavaScript, PHP</dd>
+        <dt>Python</dt><dd>Python, Django</dd>
+        <dt>Données</dt><dd>MySQL, SQL Server</dd>
+        <dt>Versionnage</dt><dd>Git, GitHub</dd>
+        <dt>Langages</dt><dd>Pascal, C, Visual Basic</dd>
+        <dt>Analyse</dt><dd>Merise</dd>
+        <dt>IA</dt><dd>Claude, ChatGPT</dd>
+        <dt>Bureautique</dt><dd>Pack Office, Windows 10/11</dd>
+      </dl>
+      </section>
+
+      <section class="lang">
+        <h2>Langues</h2>
+        <ul>
+          <li><b>Français</b> — Courant</li>
+          <li><b>Anglais</b> — Débutant</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Intérêts</h2>
+        <div class="tags"><span>Informatique</span><span>Nouvelles technologies</span><span>Jeux vidéo</span><span>Football</span><span>Musique</span><span>Lecture</span></div>
+      </section>
+    </aside>
+
+    <main>
+      <section class="profile">
+        <h2>Profil</h2>
+        <p>Développeur web basé à Abidjan, titulaire de l’admissibilité au BTS Informatique Développeur d’Applications (IDA). Je crée des sites clairs et adaptés au mobile pour les entrepreneurs, commerces, associations et agences. Actuellement en stage chez AGOSOFT, je développe aussi des applications web en Python/Django. J’accompagne mes clients du premier échange jusqu’à la maintenance de leur site.</p>
+      </section>
+
+      <section>
+        <h2>Services</h2>
+        <div class="services">
+          <div><b>Sites vitrines</b><span>Votre activité présentée, sur ordinateur et mobile.</span></div>
+          <div><b>Boutiques en ligne</b><span>Vos produits vendus en ligne, simplement.</span></div>
+          <div><b>Maintenance</b><span>Mises à jour et corrections de vos sites.</span></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Expérience</h2>
+        <div class="item">
+          <div class="item-head"><span class="date">Sept. 2026 – auj.</span><b>Stagiaire développeur web — AGOSOFT</b></div>
+          <ul class="bullets">
+            <li>Développement d’une application web pour l’entreprise.</li>
+            <li>Rédaction de la documentation de projets de l’entreprise.</li>
+          </ul>
+          <p class="meta-line">HTML · CSS · JavaScript · Python · Django · SQL Server</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Projets réalisés</h2>
+        <div class="projects">
+          <div class="project">
+            <b>Calebasse Commerce</b>
+            <p>Gestion de boutique et de cabine : ventes, stock, caisse, crédits clients et bilan.</p>
+            <p class="meta">HTML · CSS · JavaScript · PWA hors ligne</p>
+            <a href="https://calebasse-commerce.pages.dev/">calebasse-commerce.pages.dev</a>
+          </div>
+          <div class="project">
+            <b>Gestion de dépenses</b>
+            <p>Suivi des dépenses et revenus : comptes, catégories, opérations récurrentes, statistiques.</p>
+            <p class="meta">HTML · CSS · JavaScript · PWA hors ligne</p>
+            <a href="https://momo8464.github.io/gestion_depense/">momo8464.github.io/gestion_depense</a>
+          </div>
+          <div class="project">
+            <b>Restaurant Tech</b>
+            <p>Site vitrine d’un restaurant de cuisine africaine moderne.</p>
+            <p class="meta">HTML · CSS</p>
+            <a href="https://momo8464.github.io/Restaurant-Tech/">momo8464.github.io/Restaurant-Tech</a>
+          </div>
+          <div class="project">
+            <b>Computer Store</b>
+            <p>Site responsive de vente et de présentation de matériel informatique.</p>
+            <p class="meta">HTML5 · CSS3</p>
+            <a href="https://momo8464.github.io/computer-store/">momo8464.github.io/computer-store</a>
+          </div>
+        </div>
+        <p class="note">Projet privé (non public) : application de pointage.</p>
+      </section>
+
+      <section>
+        <h2>Formation</h2>
+        <div class="item">
+          <div class="item-head"><span class="date">En continu</span><b>Autoformation en développement web</b></div>
+          <div class="sub">Chaînes YouTube Grafikart et Comment Coder</div>
+        </div>
+        <div class="item">
+          <div class="item-head"><span class="date">2023 – 2026</span><b>BTS Informatique Développeur d’Applications (IDA)</b></div>
+          <div class="sub">Admissibilité — ETIC-2 Plateaux, Abidjan</div>
+        </div>
+        <div class="item">
+          <div class="item-head"><span class="date">2022 – 2023</span><b>Baccalauréat série D</b></div>
+          <div class="sub">Lycée Classique d’Abidjan — Abidjan</div>
+        </div>
+        <div class="item">
+          <div class="item-head"><span class="date">2017 – 2018</span><b>BEPC</b></div>
+          <div class="sub">Lycée Moderne et Technique Le Mahou — Abidjan</div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>

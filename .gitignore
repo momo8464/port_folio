@@ -1,0 +1,4 @@
+.dev.vars
+.local-db.sqlite
+.wrangler/
+node_modules/

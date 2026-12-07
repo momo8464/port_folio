@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Espace de gestion — Koné Mohamed</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="admin">
+  <a href="/">← Voir le portfolio</a>
+
+  <section id="login-view" hidden>
+    <h1>Espace de gestion</h1>
+    <p>Entrez votre mot de passe pour modifier le portfolio.</p>
+    <form id="login-form">
+      <label>Mot de passe<input type="password" name="password" autocomplete="current-password" required></label>
+      <button class="button" type="submit">Se connecter</button>
+      <p role="status" id="login-status"></p>
+    </form>
+  </section>
+
+  <section id="editor-view" hidden>
+    <h1>Votre studio, vos règles.</h1>
+    <p>Ajoutez vos projets et choisissez vos couleurs, sans toucher au code.</p>
+    <p class="notice">Les changements sont visibles sur le portfolio après enregistrement. Les demandes du formulaire sont consultables plus bas ; aucune notification e-mail automatique n’est envoyée.</p>
+
+    <form id="editor-form">
+      <h2>Couleurs</h2>
+      <label>Couleur principale<input type="color" name="blue"></label>
+      <label>Couleur d’accent<input type="color" name="red"></label>
+      <div class="admin-actions"><button class="button secondary" type="button" id="reset-colors">Revenir aux couleurs d’origine</button></div>
+
+      <h2>Outils et langages</h2>
+      <p>Les étiquettes affichées dans « À propos ». Clique sur × pour en retirer une.</p>
+      <div class="skill-editor" id="skill-list"></div>
+      <div class="inline-add">
+        <label>Nouvel outil ou langage<input id="skill-input" maxlength="40" placeholder="Ex. WordPress, React, Figma…"></label>
+        <button class="button secondary" type="button" id="add-skill">Ajouter</button>
+      </div>
+
+      <h2>CV</h2>
+      <p id="cv-state" class="notice">Chargement…</p>
+      <label>Déposer mon CV (PDF, 1,4 Mo maximum)<input type="file" id="cv-file" accept="application/pdf,.pdf"></label>
+      <div class="admin-actions">
+        <button class="button secondary" type="button" id="cv-upload">Envoyer le PDF</button>
+        <button class="button danger" type="button" id="cv-delete" hidden>Retirer le PDF</button>
+      </div>
+      <label class="mt">Ou lien vers mon CV (HTTPS, ex. Google Drive) — utilisé si aucun PDF n’est déposé<input type="url" id="cv-url" pattern="https://.*" maxlength="2000" placeholder="https://…"></label>
+      <p role="status" id="cv-status"></p>
+
+      <h2>Projets</h2>
+      <div id="projects"></div>
+      <div class="admin-actions">
+        <button class="button secondary" type="button" id="add-project">Ajouter un projet</button>
+        <button class="button" type="submit" id="save">Enregistrer les modifications</button>
+      </div>
+      <p role="status" id="editor-status"></p>
+    </form>
+
+    <h2>Demandes reçues</h2>
+    <button class="button secondary" type="button" id="refresh-messages">Actualiser</button>
+    <div id="messages"></div>
+
+    <p class="mt-lg"><button class="button secondary" type="button" id="logout">Se déconnecter</button></p>
+  </section>
+</main>
+<template id="project-template">
+  <fieldset>
+    <legend></legend>
+    <label>Titre<input data-k="title" required maxlength="120"></label>
+    <label>Catégorie<input data-k="category" required maxlength="80"></label>
+    <label>Description<textarea data-k="description" maxlength="1000"></textarea></label>
+    <label>Lien du projet (HTTPS)<input data-k="url" required type="url" pattern="https://.*" maxlength="2000"></label>
+    <label>Lien d’une image (HTTPS, facultatif)<input data-k="image" type="url" pattern="https://.*" maxlength="2000"></label>
+    <div class="admin-actions">
+      <button class="button secondary" type="button" data-act="up">Monter</button>
+      <button class="button danger" type="button" data-act="remove">Retirer</button>
+    </div>
+  </fieldset>
+</template>
+<script src="/gestion/gestion.js"></script>
+</body>
+</html>
