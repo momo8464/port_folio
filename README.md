@@ -1,79 +1,104 @@
 # Portfolio — Koné Mohamed
 
-Site portfolio (maquette A « Studio lumineux ») avec espace de gestion pour
-ajouter des projets, changer les couleurs et lire les demandes du formulaire,
-sans toucher au code.
+**Développeur web indépendant à Abidjan** — sites vitrines, boutiques en ligne et maintenance.
 
-Hébergement : **Cloudflare Pages** (gratuit) + base **D1** pour les données.
+🔗 **Site en ligne : [kone-mohamed.pages.dev](https://kone-mohamed.pages.dev)** · 📄 **[Voir mon CV](https://kone-mohamed.pages.dev/cv)**
 
-## Contenu
+![Aperçu de la page d’accueil du portfolio](docs/apercu.png)
+
+---
+
+## À propos
+
+Ce dépôt contient le code de mon portfolio : un site d’une page pour présenter mes réalisations
+et mes services, et un **espace de gestion** qui me permet de le mettre à jour **sans toucher au code**.
+
+### Fonctionnalités
+
+**Côté visiteurs**
+- Page d’accueil animée (titres qui apparaissent, bandeau défilant, survols), adaptée au mobile
+- Projets, services, présentation, compétences et lien vers mon CV
+- Contact par WhatsApp, e-mail ou formulaire (les demandes sont enregistrées)
+
+**Côté gestion (`/gestion`, protégé par mot de passe)**
+- Ajouter, modifier, réordonner ou retirer des projets
+- Changer les deux couleurs du site (principale et accent)
+- Ajouter ou retirer des outils et langages
+- Déposer mon CV en PDF ou indiquer un lien
+- Lire et supprimer les demandes reçues par le formulaire
+
+## Technologies
+
+| Partie | Outils |
+|---|---|
+| Interface | HTML, CSS, JavaScript (sans framework) |
+| Serveur | Cloudflare Pages Functions (JavaScript) |
+| Base de données | Cloudflare D1 (SQLite) |
+| Hébergement | Cloudflare Pages |
+
+## Sécurité
+
+- Espace de gestion protégé par mot de passe (secret Cloudflare, jamais dans le code)
+- Session par cookie signé (HMAC-SHA256), `HttpOnly`, `Secure`, `SameSite=Strict`
+- Requêtes de modification refusées si elles viennent d’un autre site
+- Limitation des essais : 10 tentatives de connexion par 15 minutes, 5 messages par heure
+- En-têtes de sécurité : Content-Security-Policy stricte, protection anti-iframe, HTTPS imposé
+- Toutes les données sont vérifiées côté serveur (liens `https://` uniquement, tailles limitées)
+
+## Structure
 
 ```
-public/            le site (HTML, CSS, JS, photo)
-  index.html       page publique
-  gestion/         espace de gestion (/gestion), protégé par mot de passe
-functions/api/     le serveur (portfolio, contact, cv, login, logout)
-functions/cv.js    l'adresse /cv qui affiche le CV
-schema.sql         tables de la base D1
-wrangler.toml      configuration Cloudflare
-dev-server.mjs     serveur de test local (sans Cloudflare)
+public/              le site
+  index.html         page publique
+  app.js, style.css  script et styles
+  gestion/           espace de gestion
+  _headers           en-têtes de sécurité (Cloudflare)
+functions/
+  api/               API : portfolio, contact, cv, login, logout
+  cv.js              adresse /cv qui affiche le CV
+  _lib.js            outils partagés (session, limites…)
+schema.sql           tables de la base D1
+wrangler.toml        configuration Cloudflare
+dev-server.mjs       serveur de test local (sans Cloudflare)
+cv/                  source du CV (HTML) et script de génération du PDF
 ```
 
-## Tester sur ton PC
+## Lancer le projet en local
 
-```powershell
-node dev-server.mjs
+Prérequis : [Node.js](https://nodejs.org) 22 ou plus récent.
+
+1. Crée un fichier `.dev.vars` à la racine avec un mot de passe de test :
+   ```
+   ADMIN_PASSWORD=mot-de-passe-de-test
+   ```
+2. Lance le serveur :
+   ```bash
+   node dev-server.mjs
+   ```
+3. Ouvre [http://localhost:8788](http://localhost:8788) et [http://localhost:8788/gestion](http://localhost:8788/gestion).
+
+La base locale (`.local-db.sqlite`) est créée automatiquement.
+
+## Mise en ligne
+
+```bash
+npx wrangler login                                                   # connexion à Cloudflare
+npx wrangler d1 create kone-mohamed-db                               # puis copier le database_id dans wrangler.toml
+npx wrangler d1 execute kone-mohamed-db --remote --file=schema.sql   # créer les tables
+npx wrangler pages deploy                                            # publier le site
+npx wrangler pages secret put ADMIN_PASSWORD                         # choisir le mot de passe de gestion
+npx wrangler pages deploy                                            # republier pour l'activer
 ```
 
-Ouvre http://localhost:8788 (et http://localhost:8788/gestion).
-Le mot de passe local est dans le fichier `.dev.vars` (à changer si tu veux).
+Ensuite, les projets, couleurs, compétences et CV se modifient depuis `/gestion`, sans republier.
+Les changements de textes ou de design nécessitent un nouveau `npx wrangler pages deploy`.
 
-## Mettre en ligne (une seule fois)
+## Me contacter
 
-1. Se connecter à Cloudflare (ouvre le navigateur) :
-   ```powershell
-   npx wrangler login
-   ```
-2. Créer la base de données :
-   ```powershell
-   npx wrangler d1 create kone-mohamed-db
-   ```
-   Copie le `database_id` affiché dans `wrangler.toml` (à la place des zéros).
-3. Créer les tables en ligne :
-   ```powershell
-   npx wrangler d1 execute kone-mohamed-db --remote --file=schema.sql
-   ```
-4. Publier le site :
-   ```powershell
-   npx wrangler pages deploy
-   ```
-   (accepte la création du projet `kone-mohamed`, branche de production `main`)
-5. Choisir ton mot de passe de gestion (il te sera demandé, il n'apparaît nulle part) :
-   ```powershell
-   npx wrangler pages secret put ADMIN_PASSWORD
-   ```
-6. Republier pour activer le mot de passe :
-   ```powershell
-   npx wrangler pages deploy
-   ```
+- 🌐 [kone-mohamed.pages.dev](https://kone-mohamed.pages.dev)
+- ✉️ [konemhd2003@gmail.com](mailto:konemhd2003@gmail.com)
+- 💬 [WhatsApp : +225 05 84 64 34 99](https://wa.me/2250584643499)
 
-Le site est alors sur `https://kone-mohamed.pages.dev` et la gestion sur
-`https://kone-mohamed.pages.dev/gestion`.
+---
 
-## Mot de passe de gestion
-
-Pour le changer : `powershell -ExecutionPolicy Bypass -File .\definir-mot-de-passe.ps1`
-puis republier (`npx wrangler pages deploy`).
-
-## Mettre à jour plus tard
-
-- **Projets, couleurs, outils/langages et CV** : depuis `/gestion`, rien à republier.
-  Le CV (PDF de 1,4 Mo max, ou un lien) s'ouvre à l'adresse `/cv` ; le bouton « Voir mon CV »
-  n'apparaît sur le site qu'une fois un CV ajouté.
-- **Textes ou design** : modifie les fichiers de `public/`, puis `npx wrangler pages deploy`.
-
-## Images des projets
-
-Dans la gestion, le champ « Lien d'une image » attend une adresse `https://`.
-Astuce : place la capture dans `public/projets/` puis republie, et utilise
-`https://kone-mohamed.pages.dev/projets/nom-image.jpg`.
+© Koné Mohamed — tous droits réservés.
