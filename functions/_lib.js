@@ -4,8 +4,8 @@ export const DEFAULT_DATA = {
   blue: '#1645ed',
   red: '#e93137',
   projects: [
-    { title: 'Calebasse Commerce', category: 'Commerce en ligne', description: 'Un projet web à découvrir en ligne.', url: 'https://calebasse-commerce.pages.dev/' },
-    { title: 'Gestion de dépenses', category: 'Application web', description: 'Un projet personnel autour de la gestion des dépenses.', url: 'https://momo8464.github.io/gestion_depense/' }
+    { title: 'Calebasse Commerce', category: 'Application de gestion', description: 'Gérer sa boutique depuis son téléphone : ventes, stock, caisse, crédits des clients et bénéfice du mois. L’application s’installe sur l’écran d’accueil et fonctionne même sans Internet.', url: 'https://calebasse-commerce.pages.dev/', image: 'https://kone-mohamed.pages.dev/projets/calebasse-commerce.jpg' },
+    { title: 'Gestion de dépenses', category: 'Application de budget', description: 'Suivre ses revenus et ses dépenses mois par mois : budget, catégories, statistiques, objectifs d’épargne et dettes. L’application s’installe sur le téléphone et fonctionne même sans Internet.', url: 'https://momo8464.github.io/gestion_depense/', image: 'https://kone-mohamed.pages.dev/projets/gestion-depenses.jpg' }
   ],
   skills: ['HTML', 'CSS', 'JavaScript', 'PHP'],
   cvUrl: ''
