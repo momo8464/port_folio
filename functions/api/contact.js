@@ -1,7 +1,9 @@
 import { json, text, sameOrigin, isAdmin, rateLimit } from '../_lib.js';
+import { notifyContact } from '../_notify.js';
 
 // POST /api/contact : un visiteur envoie une demande
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(context) {
+  const { request, env } = context;
   if (!sameOrigin(request)) return text('Accès refusé', 403);
   try {
     const raw = await request.text();
@@ -16,9 +18,13 @@ export async function onRequestPost({ request, env }) {
     if (!ok) return text('Champs invalides', 400);
     if (!(await rateLimit(request, env, 'contact', 5, 60 * 60 * 1000)))
       return text('Trop de messages envoyés. Réessayez plus tard ou écrivez sur WhatsApp.', 429);
+    const m = { name: d.name.trim(), email: d.email.trim(), service: d.service, message: d.message.trim() };
     await env.DB.prepare(
       'INSERT INTO contact_messages (id, name, email, service, message, created) VALUES (?, ?, ?, ?, ?, ?)'
-    ).bind(crypto.randomUUID(), d.name.trim(), d.email.trim(), d.service, d.message.trim(), new Date().toISOString()).run();
+    ).bind(crypto.randomUUID(), m.name, m.email, m.service, m.message, new Date().toISOString()).run();
+    // En arrière-plan : le visiteur n'attend pas l'e-mail, et un échec ne bloque pas sa demande
+    const sending = notifyContact(env, m, new URL(request.url).origin);
+    if (context.waitUntil) context.waitUntil(sending);
     return json({ ok: true });
   } catch {
     return text('Envoi indisponible', 503);

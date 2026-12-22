@@ -18,7 +18,7 @@ et mes services, et un **espace de gestion** qui me permet de le mettre à jour 
 **Côté visiteurs**
 - Page d’accueil animée (titres qui apparaissent, bandeau défilant, survols), adaptée au mobile
 - Projets, services, présentation, compétences et lien vers mon CV
-- Contact par WhatsApp, e-mail ou formulaire (les demandes sont enregistrées)
+- Contact par WhatsApp, e-mail ou formulaire (les demandes sont enregistrées et signalées par e-mail)
 
 **Côté gestion (`/gestion`, protégé par mot de passe)**
 - Ajouter, modifier, réordonner ou retirer des projets
@@ -87,6 +87,7 @@ npx wrangler d1 create kone-mohamed-db                               # puis copi
 npx wrangler d1 execute kone-mohamed-db --remote --file=schema.sql   # créer les tables
 npx wrangler pages deploy                                            # publier le site
 npx wrangler pages secret put ADMIN_PASSWORD                         # choisir le mot de passe de gestion
+npx wrangler pages secret put RESEND_API_KEY                         # facultatif : notifications par e-mail (resend.com)
 npx wrangler pages deploy                                            # republier pour l'activer
 ```
 
