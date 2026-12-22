@@ -41,6 +41,7 @@ et mes services, et un **espace de gestion** qui me permet de le mettre à jour 
 - Espace de gestion protégé par mot de passe (secret Cloudflare, jamais dans le code)
 - Session par cookie signé (HMAC-SHA256), `HttpOnly`, `Secure`, `SameSite=Strict`
 - Requêtes de modification refusées si elles viennent d’un autre site
+- Mot de passe oublié : lien à usage unique envoyé par e-mail au propriétaire, valable 30 minutes
 - Limitation des essais : 10 tentatives de connexion par 15 minutes, 5 messages par heure
 - En-têtes de sécurité : Content-Security-Policy stricte, protection anti-iframe, HTTPS imposé
 - Toutes les données sont vérifiées côté serveur (liens `https://` uniquement, tailles limitées)
@@ -54,7 +55,7 @@ public/              le site
   gestion/           espace de gestion
   _headers           en-têtes de sécurité (Cloudflare)
 functions/
-  api/               API : portfolio, contact, cv, login, logout
+  api/               API : portfolio, contact, cv, login, logout, reset
   cv.js              adresse /cv qui affiche le CV
   _lib.js            outils partagés (session, limites…)
 schema.sql           tables de la base D1

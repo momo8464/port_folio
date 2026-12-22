@@ -26,3 +26,9 @@ CREATE TABLE IF NOT EXISTS rate_limits (
   count INTEGER NOT NULL,
   reset_at INTEGER NOT NULL
 );
+
+-- Mot de passe de gestion choisi par « Mot de passe oublié » (empreinte) et liens de réinitialisation en attente
+CREATE TABLE IF NOT EXISTS admin_auth (
+  id TEXT PRIMARY KEY NOT NULL,
+  value TEXT NOT NULL
+);

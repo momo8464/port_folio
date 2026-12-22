@@ -13,9 +13,10 @@ async function api(path, options = {}) {
   return r.headers.get('content-type')?.includes('json') ? r.json() : r.text();
 }
 
-function showLogin() { $('editor-view').hidden = true; $('login-view').hidden = false; }
+function showView(id) { for (const v of ['login-view', 'reset-view', 'editor-view']) $(v).hidden = v !== id; }
+function showLogin() { showView('login-view'); }
 async function showEditor() {
-  $('login-view').hidden = true; $('editor-view').hidden = false;
+  showView('editor-view');
   editorStatus.textContent = 'Chargement…';
   try {
     data = await api('/api/portfolio');
@@ -43,6 +44,57 @@ $('login-form').addEventListener('submit', async e => {
 $('logout').addEventListener('click', async () => {
   await fetch('/api/logout', { method: 'POST' });
   showLogin();
+});
+
+// --- Mot de passe oublié
+let resetToken = '';
+// Lit le jeton du lien reçu par e-mail, puis le retire de la barre d'adresse
+function readResetToken() {
+  const m = location.hash.match(/^#reset=([0-9a-f]{64})$/);
+  if (!m) return false;
+  resetToken = m[1];
+  history.replaceState(null, '', location.pathname);
+  showView('reset-view');
+  $('reset-form').password.focus();
+  return true;
+}
+window.addEventListener('hashchange', readResetToken);
+
+$('forgot').addEventListener('click', async e => {
+  const btn = e.currentTarget, status = $('forgot-status');
+  btn.disabled = true; status.textContent = 'Envoi en cours…';
+  try {
+    const r = await fetch('/api/reset', { method: 'POST' });
+    if (!r.ok) throw new Error(await r.text());
+    status.textContent = 'Un lien vient d’être envoyé à l’adresse e-mail du propriétaire. Il est valable 30 minutes. Pensez à regarder les spams.';
+  } catch (err) { status.textContent = err.message || 'Envoi impossible.'; }
+  finally { btn.disabled = false; }
+});
+
+$('show-password').addEventListener('change', e => {
+  const f = $('reset-form');
+  f.password.type = f.confirm.type = e.target.checked ? 'text' : 'password';
+});
+$('back-login').addEventListener('click', showLogin);
+
+$('reset-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, status = $('reset-status'), btn = f.querySelector('[type=submit]');
+  if (f.password.value !== f.confirm.value) { status.textContent = 'Les deux mots de passe sont différents.'; return; }
+  btn.disabled = true; status.textContent = 'Enregistrement…';
+  try {
+    const r = await fetch('/api/reset', {
+      method: 'PUT', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: resetToken, password: f.password.value })
+    });
+    if (!r.ok) throw new Error(await r.text());
+    resetToken = ''; f.reset(); f.password.type = f.confirm.type = 'password'; status.textContent = '';
+    $('password-saved').hidden = false;
+    $('password-saved').textContent = 'Votre nouveau mot de passe est enregistré.';
+    window.scrollTo(0, 0);
+    await showEditor();
+  } catch (err) { status.textContent = err.message || 'Enregistrement impossible.'; }
+  finally { btn.disabled = false; }
 });
 
 // --- Éditeur
@@ -191,5 +243,5 @@ async function loadMessages() {
 }
 $('refresh-messages').addEventListener('click', () => loadMessages().catch(e => { editorStatus.textContent = e.message; }));
 
-// --- Démarrage : connecté ?
-fetch('/api/login').then(r => r.ok ? showEditor() : showLogin()).catch(showLogin);
+// --- Démarrage : lien de réinitialisation, sinon connecté ?
+if (!readResetToken()) fetch('/api/login').then(r => r.ok ? showEditor() : showLogin()).catch(showLogin);

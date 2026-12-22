@@ -20,12 +20,29 @@
       <button class="button" type="submit">Se connecter</button>
       <p role="status" id="login-status"></p>
     </form>
+    <button class="link-button" type="button" id="forgot">Mot de passe oublié ?</button>
+    <p role="status" id="forgot-status"></p>
+  </section>
+
+  <section id="reset-view" hidden>
+    <h1>Nouveau mot de passe</h1>
+    <p>Choisissez un mot de passe de 12 caractères minimum. Tous les appareils connectés seront déconnectés.</p>
+    <form id="reset-form">
+      <input type="text" name="username" value="gestion" autocomplete="username" hidden>
+      <label>Nouveau mot de passe<input type="password" name="password" autocomplete="new-password" minlength="12" maxlength="200" required></label>
+      <label>Confirmez le mot de passe<input type="password" name="confirm" autocomplete="new-password" minlength="12" maxlength="200" required></label>
+      <label class="check"><input type="checkbox" id="show-password"> Afficher le mot de passe</label>
+      <button class="button" type="submit">Enregistrer le mot de passe</button>
+      <p role="status" id="reset-status"></p>
+    </form>
+    <button class="link-button" type="button" id="back-login">Retour à la connexion</button>
   </section>
 
   <section id="editor-view" hidden>
+    <p class="notice" role="status" id="password-saved" hidden></p>
     <h1>Votre studio, vos règles.</h1>
     <p>Ajoutez vos projets et choisissez vos couleurs, sans toucher au code.</p>
-    <p class="notice">Les changements sont visibles sur le portfolio après enregistrement. Les demandes du formulaire sont consultables plus bas ; aucune notification e-mail automatique n’est envoyée.</p>
+    <p class="notice">Les changements sont visibles sur le portfolio après enregistrement. Les demandes du formulaire sont consultables plus bas et vous sont signalées par e-mail.</p>
 
     <form id="editor-form">
       <h2>Couleurs</h2>

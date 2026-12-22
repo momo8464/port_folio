@@ -1,4 +1,4 @@
-import { json, text, sameOrigin, safeEqual, sessionCookie, clearCookie, isAdmin, rateLimit } from '../_lib.js';
+import { json, text, sameOrigin, checkPassword, sessionCookie, clearCookie, isAdmin, rateLimit } from '../_lib.js';
 
 // GET /api/login : suis-je connecté ?
 export async function onRequestGet({ request, env }) {
@@ -13,7 +13,7 @@ export async function onRequestPost({ request, env }) {
   if (!env.ADMIN_PASSWORD) return text('Mot de passe administrateur non configuré sur le serveur (ADMIN_PASSWORD).', 500);
   let password = '';
   try { password = String((await request.json()).password || ''); } catch {}
-  if (!password || !(await safeEqual(password, env.ADMIN_PASSWORD.trim()))) {
+  if (!password || !(await checkPassword(env, password.trim()))) {
     await new Promise(r => setTimeout(r, 800)); // ralentit les essais en série
     return new Response('Mot de passe incorrect', { status: 401, headers: { 'Set-Cookie': clearCookie() } });
   }
